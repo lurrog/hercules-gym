@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Hércules | Panel de administración</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23111'/%3E%3Ctext x='50' y='70' font-size='62' text-anchor='middle' fill='%23d4a017' font-family='Arial' font-weight='bold'%3EH%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- LOGIN -->
+  <section id="vistaLogin" class="login oculto">
+    <form id="formLogin" class="login-card" novalidate>
+      <div class="logo"><span class="emblema">H</span><div><strong>HÉRCULES</strong><small>GIMNASIO</small></div></div>
+      <h1>Panel de administración</h1>
+      <label for="password">Contraseña</label>
+      <input type="password" id="password" autocomplete="current-password" />
+      <p id="errorLogin" class="error" role="alert"></p>
+      <button class="btn oro" type="submit" id="btnLogin">Entrar</button>
+    </form>
+  </section>
+
+  <!-- APP -->
+  <div id="vistaApp" class="oculto">
+    <header class="topbar">
+      <div class="logo"><span class="emblema">H</span><div><strong>HÉRCULES</strong><small>GIMNASIO</small></div></div>
+      <nav class="tabs">
+        <button class="tab activa" data-tab="miembros">Miembros</button>
+        <button class="tab" data-tab="reportes">Reportes</button>
+      </nav>
+      <button id="btnSalir" class="btn gris">Salir</button>
+    </header>
+
+    <main class="contenedor">
+      <!-- MIEMBROS -->
+      <section id="tabMiembros">
+        <div class="stats">
+          <div class="stat"><strong id="stTotal">0</strong><span>Miembros</span></div>
+          <div class="stat verde"><strong id="stVigentes">0</strong><span>Vigentes</span></div>
+          <div class="stat ambar"><strong id="stPorVencer">0</strong><span>Por vencer</span></div>
+          <div class="stat rojo"><strong id="stVencidos">0</strong><span>Vencidos</span></div>
+          <div class="stat"><strong id="stIngresos">$0</strong><span>Ingresos del mes</span></div>
+          <div class="stat"><strong id="stPorCobrar">$0</strong><span>Por cobrar</span></div>
+        </div>
+
+        <div class="grid">
+          <section class="card">
+            <h2 id="tituloForm">Nuevo registro</h2>
+            <form id="formulario" novalidate>
+              <label for="nombre">Nombre completo</label>
+              <input type="text" id="nombre" placeholder="Ej. Juan Pérez" maxlength="60" autocomplete="off" />
+              <label for="sexo">Sexo</label>
+              <select id="sexo">
+                <option value="" disabled selected>Selecciona una opción</option>
+                <option value="Masculino">Masculino</option>
+                <option value="Femenino">Femenino</option>
+              </select>
+              <label for="celular">Número celular</label>
+              <input type="tel" id="celular" placeholder="10 dígitos" maxlength="10" inputmode="numeric" autocomplete="off" />
+
+              <div id="grupoCobro">
+                <label class="check"><input type="checkbox" id="cobrarAhora" checked /> Cobrar membresía ahora</label>
+                <div id="camposCobro">
+                  <label for="plan">Plan</label>
+                  <select id="plan"></select>
+                  <label for="metodo">Método de pago</label>
+                  <select id="metodo"></select>
+                </div>
+              </div>
+
+              <p id="errorForm" class="error" role="alert"></p>
+              <div class="botones">
+                <button type="submit" id="btnGuardar" class="btn oro">Registrar</button>
+                <button type="button" id="btnCancelar" class="btn gris oculto">Cancelar</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="card">
+            <h2>Miembros</h2>
+            <div class="filtros">
+              <input type="search" id="buscar" placeholder="Buscar nombre o celular..." />
+              <select id="filtroEstado">
+                <option value="">Todos</option>
+                <option value="Vigente">Vigentes</option>
+                <option value="Por vencer">Por vencer</option>
+                <option value="Vencido">Vencidos</option>
+              </select>
+              <select id="filtroSexo">
+                <option value="">Ambos</option>
+                <option value="Masculino">Masculino</option>
+                <option value="Femenino">Femenino</option>
+              </select>
+            </div>
+            <div class="tabla-wrap">
+              <table>
+                <thead><tr><th>Nombre</th><th>Celular</th><th>Vence</th><th>Estado</th><th>A pagar</th><th></th></tr></thead>
+                <tbody id="tbody"></tbody>
+              </table>
+            </div>
+            <p id="vacio" class="vacio oculto">No hay miembros para mostrar.</p>
+            <div class="paginacion">
+              <button id="btnAnterior" class="btn gris">← Anterior</button>
+              <span id="infoPagina">Página 1 de 1</span>
+              <button id="btnSiguiente" class="btn gris">Siguiente →</button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- REPORTES -->
+      <section id="tabReportes" class="oculto">
+        <div class="card">
+          <div class="rep-cab">
+            <h2>Ingresos</h2>
+            <div class="rep-acc">
+              <select id="repMes"></select>
+              <button id="btnCsv" class="btn gris">Exportar CSV</button>
+            </div>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong id="repTotal">$0</strong><span>Total del mes</span></div>
+            <div class="stat"><strong id="repPagos">0</strong><span>Pagos registrados</span></div>
+            <div class="stat"><strong id="repPromedio">$0</strong><span>Promedio por pago</span></div>
+          </div>
+          <h3>Últimos 12 meses</h3>
+          <div id="grafica" class="grafica"></div>
+        </div>
+
+        <div class="grid2">
+          <div class="card"><h3>Por plan</h3><table><tbody id="repPlanes"></tbody></table></div>
+          <div class="card"><h3>Por método de pago</h3><table><tbody id="repMetodos"></tbody></table></div>
+        </div>
+
+        <div class="card">
+          <h3>Pagos del mes</h3>
+          <div class="tabla-wrap">
+            <table>
+              <thead><tr><th>Fecha</th><th>Miembro</th><th>Plan</th><th>Método</th><th class="der">Monto</th></tr></thead>
+              <tbody id="repLista"></tbody>
+            </table>
+          </div>
+          <p id="repVacio" class="vacio oculto">No hay pagos en este mes.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- PAGOS -->
+  <dialog id="dlgPago">
+    <h2 id="pagoTitulo"></h2>
+    <p id="pagoInfo" class="sub"></p>
+    <label for="pagoPlan">Plan</label>
+    <select id="pagoPlan"></select>
+    <label for="pagoMetodo">Método de pago</label>
+    <select id="pagoMetodo"></select>
+    <p id="pagoTotal" class="total"></p>
+    <h3>Historial de pagos</h3>
+    <ul id="pagoHistorial" class="historial"></ul>
+    <div class="botones">
+      <button id="btnPagar" class="btn oro">Registrar pago</button>
+      <button id="btnCerrarPago" class="btn gris">Cerrar</button>
+    </div>
+    <button id="btnAnular" class="enlace oculto">Anular el último pago</button>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

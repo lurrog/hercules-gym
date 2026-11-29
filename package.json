@@ -1,0 +1,10 @@
+{
+  "name": "hercules-gym",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Panel de administración del gimnasio Hércules",
+  "scripts": { "dev": "node local.js" },
+  "engines": { "node": "24.x" },
+  "dependencies": { "mongodb": "^6.8.0" },
+  "devDependencies": { "dotenv": "^16.4.5", "express": "^4.21.0" }
+}
